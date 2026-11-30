@@ -31,6 +31,20 @@ const TREE = `<symbol id="tr1" viewBox="0 0 100 120"><ellipse cx="50" cy="111" r
 
 // Static drawing: never re-renders.
 const fillOf = c => c ? { fill: c } : undefined;
+// Moving cars on road centre lines (opt-in per geometry via `cars`).
+const CAR_COLORS = ['#facc15', '#2563eb', '#f8fafc', '#ef4444', '#f59e0b', '#0ea5e9', '#16a34a', '#2563eb'];
+const Cars = memo(({ lines = [] }) => {
+  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return null;
+  return <g className="map-cars" pointerEvents="none">{lines.map(([a, b], i) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy), o = 11, nx = -dy / len * o, ny = dx / len * o;
+    const path = `M${a[0] + nx},${a[1] + ny}L${b[0] + nx},${b[1] + ny}L${b[0] - nx},${b[1] - ny}L${a[0] - nx},${a[1] - ny}Z`;
+    return <g key={i} fill={CAR_COLORS[i % CAR_COLORS.length]}>
+      <rect x="-18" y="-9" width="36" height="18" rx="6" stroke="rgba(0,0,0,.35)" strokeWidth="1.5" />
+      <rect x="-7" y="-7" width="13" height="14" rx="3" fill="#0b1220" opacity=".72" />
+      <animateMotion dur={(len * 2 / 95).toFixed(1) + 's'} repeatCount="indefinite" rotate="auto" path={path} begin={(-i * 1.7).toFixed(1) + 's'} />
+    </g>;
+  })}</g>;
+});
 const Ground = memo(({ colors = {}, fills = {}, G }) => (
   <>
     {G.base.map((d, i) => <path key={'b' + i} d={d} data-sk={'rd' + i} className="rd" style={fillOf(fills['rd' + i] || colors.road)} />)}
@@ -325,8 +339,8 @@ const PlotMap = forwardRef(function PlotMap({ backToProject, geometry, projectNa
         </div>
       </div>
       <div id="stage" ref={stageRef} style={{ width: geometry?.canvasWidth || 4400, height: geometry?.canvasHeight || 3400 }}>
-        <svg id="ov" ref={ovRef} className={!!geometry?.compact ? "saraswathi-map" : undefined} style={{ width: !!geometry?.compact ? bounds.width : (geometry?.canvasWidth || 4400), height: !!geometry?.compact ? bounds.height : (geometry?.canvasHeight || 3400) }} viewBox={!!geometry?.compact ? `${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}` : `0 0 ${geometry?.canvasWidth || 4400} ${geometry?.canvasHeight || 3400}`}>
-          <Ground G={G} colors={ax.ad.mapColors || {}} fills={ax.ad.shapeFills || {}} /><Plots P={P} status={status} filt={filt} sel={sel} ax={ax} colors={ax.ad.colors || {}} /><RoadLabels labels={roadLabels} ts={ax.ad.textStyles || {}} /><DimensionLabels labels={dimensionLabels} ts={ax.ad.textStyles || {}} />{admin && <EnquiryPins P={P} enquiries={adminEnquiries} ax={ax} />}{!geometry?.compact && <Trees G={G} />}<PlotNumbers P={P} status={status} filt={filt} ax={ax} ts={ax.ad.textStyles || {}} /><Measures ax={ax} selD={selD} ts={ax.ad.textStyles || {}} />{!geometry?.compact && <Dims LB={LB} ts={ax.ad.textStyles || {}} />}{!geometry?.compact && <image href="/mary-ann-plotmap-logo.png" x="470" y="440" width="600" height="451.7" preserveAspectRatio="xMidYMid meet" opacity="0.88" pointerEvents="none" />}
+        <svg id="ov" ref={ovRef} className={!!geometry?.compact ? "saraswathi-map" + (geometry?.mapClass ? " " + geometry.mapClass : "") : undefined} style={{ width: !!geometry?.compact ? bounds.width : (geometry?.canvasWidth || 4400), height: !!geometry?.compact ? bounds.height : (geometry?.canvasHeight || 3400) }} viewBox={!!geometry?.compact ? `${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}` : `0 0 ${geometry?.canvasWidth || 4400} ${geometry?.canvasHeight || 3400}`}>
+          <Ground G={G} colors={ax.ad.mapColors || {}} fills={ax.ad.shapeFills || {}} />{geometry?.cars && <Cars lines={geometry.cars} />}<Plots P={P} status={status} filt={filt} sel={sel} ax={ax} colors={ax.ad.colors || {}} /><RoadLabels labels={roadLabels} ts={ax.ad.textStyles || {}} /><DimensionLabels labels={dimensionLabels} ts={ax.ad.textStyles || {}} />{admin && <EnquiryPins P={P} enquiries={adminEnquiries} ax={ax} />}{(!geometry?.compact || geometry?.showTrees) && <Trees G={G} />}<PlotNumbers P={P} status={status} filt={filt} ax={ax} ts={ax.ad.textStyles || {}} /><Measures ax={ax} selD={selD} ts={ax.ad.textStyles || {}} />{!geometry?.compact && <Dims LB={LB} ts={ax.ad.textStyles || {}} />}{!geometry?.compact && <image href="/mary-ann-plotmap-logo.png" x="470" y="440" width="600" height="451.7" preserveAspectRatio="xMidYMid meet" opacity="0.88" pointerEvents="none" />}
           {!geometry?.compact && <g className="map-compass" transform="translate(2590 440) scale(2.4)" aria-label="North compass">
             <title>North compass</title>
             <text x="50" y="11" className="compass-direction">N</text>

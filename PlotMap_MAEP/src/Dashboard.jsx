@@ -5,19 +5,21 @@ import { P as SARASWATHI_P } from './saraswathiGeometry.js';
 import { P as SHANMUGA_P } from './shanmugaGeometry.js';
 import { P as MEENAKSHI_PHASE1_P } from './meenakshiPhase1Geometry.js';
 import { P as MEENAKSHI_PHASE2_P } from './meenakshiPhase2Geometry.js';
+import { P as GRACE_CITY_P } from './graceCityGeometry.js';
 import ProjectMapThumbnail from './ProjectMapThumbnail.jsx';
 import LayoutLandingEditor from './LayoutLandingEditor.jsx';
 import CreatePlotsPage from './CreatePlotsPage.jsx';
 import { normalizeIndianMobile, INDIAN_MOBILE_ERROR } from './validation.js';
 
-const PROJECT_IDS = { velavan_nagar: 1, saraswathi_garden: 3, shanmuga_avenue: 2, meenakshi_garden_phase1: 4, meenakshi_garden_phase2: 5 };
-const PROJECT_NAMES = { 1: 'Velavan Nagar', 3: 'Saraswathi Garden', 2: 'Shanmuga Avenue', 4: 'Meenakshi Garden Phase 1', 5: 'Meenakshi Garden Phase 2' };
+const PROJECT_IDS = { velavan_nagar: 1, saraswathi_garden: 3, shanmuga_avenue: 2, meenakshi_garden_phase1: 4, meenakshi_garden_phase2: 5, grace_city: 6 };
+const PROJECT_NAMES = { 1: 'Velavan Nagar', 3: 'Saraswathi Garden', 2: 'Shanmuga Avenue', 4: 'Meenakshi Garden Phase 1', 5: 'Meenakshi Garden Phase 2', 6: 'Grace City' };
 const DASHBOARD_GEOMETRY_PLOTS = {
   velavan_nagar: P,
   saraswathi_garden: SARASWATHI_P,
   shanmuga_avenue: SHANMUGA_P,
   meenakshi_garden_phase1: MEENAKSHI_PHASE1_P,
   meenakshi_garden_phase2: MEENAKSHI_PHASE2_P,
+  grace_city: GRACE_CITY_P,
 };
 const STATUSES = [
   { value: 'Available', label: 'Availability' },
@@ -507,7 +509,7 @@ export default function Dashboard() {
                 <div className="dashboard-recent-main">
               <div className="page-intro"><div><h2>{page === 'dashboard' ? 'Recent enquiries & bookings' : 'Bookings overview'}</h2><p>Review customer enquiries and manage unit availability.</p></div>{page !== 'dashboard' && <div className="record-count"><strong>{selectedProjectBookings.length}</strong><span>Total bookings</span></div>}</div>
               {page === 'bookings' && <div className="booking-project-tabs" role="tablist" aria-label="Filter bookings by project">
-                {[['all', 'All'], ['velavan_nagar', 'Velavan Nagar'], ['saraswathi_garden', 'Saraswathi Garden'], ['shanmuga_avenue', 'Shanmuga Avenue'], ['meenakshi_garden_phase1', 'Meenakshi Phase 1'], ['meenakshi_garden_phase2', 'Meenakshi Phase 2']].map(([key, label]) => <button key={key} type="button" role="tab" aria-selected={projectTab === key} className={'booking-project-tab' + (projectTab === key ? ' active' : '')} onClick={() => setProjectTab(key)}>{label}</button>)}
+                {[['all', 'All'], ['velavan_nagar', 'Velavan Nagar'], ['saraswathi_garden', 'Saraswathi Garden'], ['shanmuga_avenue', 'Shanmuga Avenue'], ['meenakshi_garden_phase1', 'Meenakshi Phase 1'], ['meenakshi_garden_phase2', 'Meenakshi Phase 2'], ['grace_city', 'Grace City']].map(([key, label]) => <button key={key} type="button" role="tab" aria-selected={projectTab === key} className={'booking-project-tab' + (projectTab === key ? ' active' : '')} onClick={() => setProjectTab(key)}>{label}</button>)}
               </div>}
               <section className="table-card">
                 <div className="table-toolbar">

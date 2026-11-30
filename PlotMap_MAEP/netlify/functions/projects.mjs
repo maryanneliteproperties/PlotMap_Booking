@@ -49,6 +49,16 @@ const PROJECTS = [
     mapKey: "meenakshi_garden_phase2",
     mapReady: true,
   },
+  {
+    id: "grace-city",
+    slug: "grace_city",
+    name: "Grace City",
+    layout: "Chennampatti layout",
+    location: "Kallikudi – Chennampatti, Madurai",
+    description: "Open the Grace City interactive plot layout and view plot details.",
+    mapKey: "grace_city",
+    mapReady: true,
+  },
 ];
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {

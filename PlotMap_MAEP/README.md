@@ -47,3 +47,22 @@ Two projects share the same workflow and design as Velavan Nagar, Saraswathi Gar
 | --- | --- | --- | --- | --- |
 | Sri Meenakshi Garden - Phase 1 | `/meenakshi_garden_phase1` | 4 | `src/meenakshiPhase1Geometry.js` | 42 |
 | Sri Meenakshi Garden - Phase 2 | `/meenakshi_garden_phase2` | 5 | `src/meenakshiPhase2Geometry.js` | 49 |
+
+
+## Grace City
+
+Same workflow and design as the projects above; only the plot map geometry is new.
+
+| Project | Route | `project_id` | Geometry | Plots |
+| --- | --- | --- | --- | --- |
+| Grace City | `/grace_city` | 6 | `src/graceCityGeometry.js` | 177 |
+
+1. Run `supabase/grace-city-plots.sql` once in the Supabase SQL Editor. It replaces project 6's plot rows with the 177 on the map, and stops without changing anything if id 6 is another project or project 6 already has bookings.
+2. Deploy. The map is at `/grace_city/layout`.
+
+Notes:
+- Plot IDs are the plan numbers. The ten suffixed plots use inventory IDs 174–183 and show their plan number through `plotLabels`: 174 = 4A, 175 = 12A, 176 = 12B, 177 = 12C, 178 = 21A, 179 = 54A, 180 = 62A, 181 = 95A, 182 = 95B, 183 = 134-B. Their `plots.plot_number` is the inventory ID.
+- Plot areas are 0 until the Sq.ft. list is added (set `P` column 5 in the geometry, or per plot in Admin).
+- Dimension labels (`LB`) are the metre values printed on the layout plan.
+- Look: white plots, black roads, trees around the boundary and moving cars. These are opt-in per geometry (`mapClass: 'grace-map'`, `showTrees`, `cars`), so the other projects are unchanged.
+

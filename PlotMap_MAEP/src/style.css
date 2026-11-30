@@ -1110,3 +1110,25 @@ body:has(#vp[data-native-app="true"] .cv-hist) .sync-note{
   .top{grid-template-columns:max-content minmax(0,1fr) max-content max-content!important}
 }
 @keyframes searchPop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* Grace City map: white plots, black roads, moving cars and trees (only svg.grace-map). */
+svg.saraswathi-map.grace-map path.p.a,
+svg.saraswathi-map.grace-map path.p.a.pm,
+svg.saraswathi-map.grace-map path.p.a.dim,
+svg.saraswathi-map.grace-map path.p.a.pm.dim { fill: #ffffff !important; fill-opacity: 1; }
+svg.saraswathi-map.grace-map path.p.a:hover,
+svg.saraswathi-map.grace-map path.p.a.pm:hover { fill: #eef5ff !important; }
+svg.saraswathi-map.grace-map path.p { stroke: #9aa1ad; stroke-width: 2.5; }
+svg.saraswathi-map.grace-map path.p:hover { stroke: #1d3557; stroke-width: 5; }
+svg.saraswathi-map.grace-map path.p.sel { stroke: #2f6fe0; stroke-width: 8; }
+svg.saraswathi-map.grace-map .rd { fill: #2b2f36; }
+svg.saraswathi-map.grace-map .dash { stroke: #e9e4d6; stroke-width: 3.5; stroke-dasharray: 22 22; }
+svg.saraswathi-map.grace-map .pk { fill: #8cc46a; }
+svg.saraswathi-map.grace-map .road-label { font-size: 20px; fill: #e9ecf1; stroke: #2b2f36; stroke-width: 12px; stroke-linejoin: round; paint-order: stroke; }
+svg.saraswathi-map.grace-map .map-cars { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { svg.saraswathi-map.grace-map .map-cars { display: none; } }
+svg.saraswathi-map.grace-map text.dm { font-size: 18px; font-weight: 600; fill: #9a5b3b; stroke: #fff; stroke-width: 4px; }
+svg.saraswathi-map.grace-map[data-z="1"] text.dm,
+svg.saraswathi-map.grace-map[data-z="2"] text.dm,
+svg.saraswathi-map.grace-map[data-z="3"] text.dm { font-size: 18px; }
+svg.saraswathi-map.grace-map text.n.a { fill: #1b2433; stroke: #fff; }

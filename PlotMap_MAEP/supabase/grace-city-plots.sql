@@ -4,7 +4,8 @@
 -- What it does, in one transaction:
 --   1. Makes sure projects.id 6 is Grace City (stops if id 6 is another project).
 --   2. Stops if any booking already exists for project 6, so no customer data is lost.
---   3. Deletes the old project-6 plot rows and inserts the 177 correct ones (status Available, area 0).
+--   3. Deletes the old project-6 plot rows and inserts the 177 correct ones (status Available, area_sqft 1200 placeholder: the table requires area > 0,
+--      same default Create Plots uses; the map shows the geometry's area, not this column).
 --   4. Resets the shared map-edits document for grace_city so old label/area edits do not stick.
 -- plot_number is the map's inventory ID. Suffixed plan numbers use IDs 174-183:
 -- 174 = 4A, 175 = 12A, 176 = 12B, 177 = 12C, 178 = 21A, 179 = 54A, 180 = 62A, 181 = 95A, 182 = 95B, 183 = 134-B.
@@ -33,7 +34,7 @@ select setval(pg_get_serial_sequence('public.projects', 'id'), greatest((select 
 delete from public.plots where project_id = 6;
 
 insert into public.plots (project_id, plot_number, area_sqft, status)
-select 6, v.plot_number, 0, 'Available'
+select 6, v.plot_number, 1200, 'Available'
 from (values
   ('1'), ('2'), ('3'), ('4'), ('5'), ('6'), ('7'), ('8'), ('9'), ('10'), ('11'), ('12'),
   ('13'), ('14'), ('15'), ('16'), ('17'), ('18'), ('19'), ('20'), ('21'), ('22'), ('23'), ('24'),

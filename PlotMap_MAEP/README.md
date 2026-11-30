@@ -62,7 +62,7 @@ Same workflow and design as the projects above; only the plot map geometry is ne
 
 Notes:
 - Plot IDs are the plan numbers. The ten suffixed plots use inventory IDs 174–183 and show their plan number through `plotLabels`: 174 = 4A, 175 = 12A, 176 = 12B, 177 = 12C, 178 = 21A, 179 = 54A, 180 = 62A, 181 = 95A, 182 = 95B, 183 = 134-B. Their `plots.plot_number` is the inventory ID.
-- Plot areas are 0 until the Sq.ft. list is added (set `P` column 5 in the geometry, or per plot in Admin).
+- Plot areas are 0 on the map until the Sq.ft. list is added (set `P` column 5 in the geometry, or per plot in Admin). `plots.area_sqft` holds 1200 as a placeholder because the table requires a value above 0.
 - Dimension labels (`LB`) are the metre values printed on the layout plan.
 - Look: white plots, black roads, trees around the boundary and moving cars. These are opt-in per geometry (`mapClass: 'grace-map'`, `showTrees`, `cars`), so the other projects are unchanged.
 

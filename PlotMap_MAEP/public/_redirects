@@ -1,0 +1,11 @@
+/api/admin-auth  /.netlify/functions/admin-auth  200
+/api/employee-auth  /.netlify/functions/employee-auth  200
+/api/admin-data  /.netlify/functions/admin-data  200
+/api/plot-status  /.netlify/functions/plot-status  200
+/api/plots  /.netlify/functions/plots  200
+/api/projects  /.netlify/functions/projects  200
+/api/create-project  /.netlify/functions/create-project  200
+/api/enquiry  /.netlify/functions/enquiry  200
+/api/map-edits  /.netlify/functions/map-edits  200
+/api/layout-landing  /.netlify/functions/layout-landing  200
+/*  /index.html  200

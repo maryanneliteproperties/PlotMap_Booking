@@ -66,7 +66,3 @@ Notes:
 - Dimension labels (`LB`) are the metre values printed on the layout plan.
 - Look: white plots, black roads, trees around the boundary and moving cars. These are opt-in per geometry (`mapClass: 'grace-map'`, `showTrees`, `cars`), so the other projects are unchanged.
 
-
-
-## Customer Quotations
-A separate **Quotations** dashboard page and plot-map action support multiple plot selections, separate road area and land rates, clickable PDF and private customer quotation links. Follow [Quotation setup](supabase/QUOTATIONS-SETUP.md) before using the module.

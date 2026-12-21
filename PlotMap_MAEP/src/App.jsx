@@ -12,7 +12,7 @@ import { toStatus } from './plots.js';
 import { addDm, loadAd, makeApi, saveAd, fetchServerAd, pushServerAd, reclaimAdmin, loadBase, saveBase, backupLocal, AD0 } from './adminData.js';
 import { diffAd, applyDiff, isEmptyDiff, hasEdits, sameDoc, sameStamp } from './mapSync.js';
 
-export const GEOMETRIES = {
+const GEOMETRIES = {
   velavan_nagar: { key: 'velavan_nagar', projectId: 1, P: V_P, G: V_G, LB: V_LB, DM: V_DM, bounds: { x: 369, y: 160, width: 2501, height: 3012 }, canvasWidth: 4400, canvasHeight: 3400, projectName: 'Velavan Nagar', layoutName: 'Kurayur layout' },
   saraswathi_garden: { key: 'saraswathi_garden', compact: true, projectId: 3, P: S_P, G: S_G, LB: S_LB, DM: S_DM, bounds: S_BOUNDS, plotAreaLabels: S_PLOT_AREA_LABELS, roadLabels: S_ROAD_LABELS, dimensionLabels: S_DIMENSION_LABELS, canvasWidth: 1760, canvasHeight: 2580, projectName: 'Saraswathi Gardens', layoutName: 'Saraswathi Gardens layout' },
   shanmuga_avenue: { key: 'shanmuga_avenue', compact: true, projectId: 2, P: SH_P, G: SH_G, LB: SH_LB, DM: SH_DM, bounds: SH_BOUNDS, plotAreaLabels: SH_PLOT_AREA_LABELS, roadLabels: SH_ROAD_LABELS, dimensionLabels: SH_DIMENSION_LABELS, projectName: 'Shanmuga Avenue', layoutName: 'Arasanur layout' },
@@ -21,7 +21,7 @@ export const GEOMETRIES = {
   grace_city: { key: 'grace_city', compact: true, projectId: 6, P: GC_P, G: GC_G, LB: GC_LB, DM: GC_DM, bounds: GC_BOUNDS, plotAreaLabels: GC_PLOT_AREA_LABELS, roadLabels: GC_ROAD_LABELS, dimensionLabels: GC_DIMENSION_LABELS, plotLabels: GC_PLOT_LABELS, cars: GC_CARS, mapClass: 'grace-map', showTrees: true, projectName: 'Grace City', layoutName: 'Chennampatti layout' },
 };
 
-function PlotMapApp({ geometry, projectSlug, backToProject = null }) {
+function PlotMapApp({ geometry, backToProject = null }) {
   // Keep the browser/APK page title aligned with the selected map, not index.html's default.
   useEffect(() => {
     document.title = geometry.projectName + ' plot map';
@@ -333,7 +333,6 @@ function PlotMapApp({ geometry, projectSlug, backToProject = null }) {
         onClose={() => setClosedPlot(null)} />}
       {unit != null && !form && (
         <UnitModal id={unit} ax={ax} status={status[unit]} setAd={setAdH} admin={adminAuthenticated && !employeeToken} onClose={closeUnit} onEnquire={() => setForm(true)}
-          onQuotation={!userMode && (adminAuthenticated || employeeToken || window.sessionStorage.getItem('maep_admin_pin')) ? () => window.location.assign('/quotations?project=' + encodeURIComponent(projectSlug) + '&plot=' + encodeURIComponent(unit)) : undefined}
           reservedCustomers={plotDetails[ax.lbl(unit)]?.reservedCustomers || plotDetails[String(unit)]?.reservedCustomers || []}
           onViewMap={() => { const id = unit; setUnit(null); setSel(id); mapRef.current.focusOn(id); }} />
       )}
@@ -371,6 +370,5 @@ export default function App({ projectSlug = 'velavan_nagar' }) {
 
   const geometry = staticGeometry || dynamicGeometry;
   if (!geometry) return <main className="project-load-state"><div><strong>{loadError ? 'Project unavailable' : 'Loading plot map…'}</strong><p>{loadError || 'Please wait while we load the interactive layout.'}</p><a href="/plot_lists">Back to Plot Lists</a></div></main>;
-  return <PlotMapApp geometry={geometry} projectSlug={projectSlug} backToProject={staticGeometry ? '/' + projectSlug : '/plot_lists'} />;
+  return <PlotMapApp geometry={geometry} backToProject={staticGeometry ? '/' + projectSlug : '/plot_lists'} />;
 }
-

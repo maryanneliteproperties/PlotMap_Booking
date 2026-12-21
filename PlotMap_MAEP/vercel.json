@@ -31,14 +31,6 @@
     {
       "source": "/plot_lists",
       "destination": "/index.html"
-    },
-    {
-      "source": "/quotations",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/quotation",
-      "destination": "/index.html"
     }
   ]
 }

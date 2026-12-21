@@ -6,7 +6,7 @@ import { normalizeIndianMobile, INDIAN_MOBILE_ERROR } from './validation.js';
 
 const backdrop = onClose => ({ onPointerDown: e => { if (e.target === e.currentTarget) onClose(); } });
 
-export function UnitModal({ id, ax, status, setAd, onClose, onEnquire, onViewMap, onQuotation, reservedCustomers = [], admin = false }) {
+export function UnitModal({ id, ax, status, setAd, onClose, onEnquire, onViewMap, reservedCustomers = [], admin = false }) {
   const a = ax.areaOf(id), lb = ax.lbl(id), sv = status || 'a', closeRef = useRef(null);
   const projectName = ax.geometry?.projectName || PROJECT;
   const details = ax.ad.plotDetails?.[id] || {};
@@ -110,7 +110,6 @@ export function UnitModal({ id, ax, status, setAd, onClose, onEnquire, onViewMap
           ) : admin ? (
             <button className="unit-edit-trigger" type="button" onClick={() => { setDraft({ phone: details.phone ?? PHONE, whatsapp: details.whatsapp ?? PHONE, area: String(a) }); setEditing(true); }}>Edit unit details</button>
           ) : null}
-          {onQuotation && (sv === 'a' || sv === 'r') && <button className="mbtn" type="button" onClick={onQuotation}>Create quotation</button>}
           <button className="mv" type="button" onClick={onViewMap}>&#128205; View on Map</button>
         </div>
       </div>
@@ -222,4 +221,3 @@ export function EnquiryModal({ id, ax, onClose }) {
     </div>
   );
 }
-

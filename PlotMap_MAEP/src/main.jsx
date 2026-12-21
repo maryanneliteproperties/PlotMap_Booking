@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import Dashboard from './Dashboard.jsx';
+import { CustomerQuotation } from './QuotationPage.jsx';
 import LandingPage from './LandingPage.jsx';
 import ProjectLandingPage from './ProjectLandingPage.jsx';
 import './style.css';
@@ -43,7 +44,7 @@ window.setInterval(async () => {
   } catch { /* offline: try again next beat */ }
 }, 30000);
 
-const dashboardPaths = ['/dashboard', '/bookings', '/plot_lists', '/users', '/layout_landing', '/create_plots'];
+const dashboardPaths = ['/dashboard', '/bookings', '/plot_lists', '/users', '/layout_landing', '/create_plots', '/quotations'];
 const mapRoutes = new Set(['velavan_nagar', 'saraswathi_garden', 'shanmuga_avenue', 'meenakshi_garden_phase1', 'meenakshi_garden_phase2', 'grace_city']);
 const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
 const isDashboard = dashboardPaths.includes(currentPath);
@@ -56,6 +57,8 @@ const root = createRoot(document.getElementById('root'));
 
 if (currentPath === '/') {
   root.render(<StrictMode><LandingPage /></StrictMode>);
+} else if (currentPath === '/quotation') {
+  root.render(<StrictMode><CustomerQuotation /></StrictMode>);
 } else if (isDashboard) {
   root.render(<StrictMode><Dashboard /></StrictMode>);
 } else if (isProjectRoute) {
@@ -77,3 +80,4 @@ if (currentPath === '/') {
 } else {
   window.location.replace('/plot_lists');
 }
+
